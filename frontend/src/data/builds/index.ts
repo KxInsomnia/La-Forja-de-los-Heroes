@@ -3377,6 +3377,7 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
     const isPriestSagrado =
       classSlug === 'sacerdote' && specSlug === 'sagrado'
     const isPriestSombra = classSlug === 'sacerdote' && specSlug === 'sombra'
+    const isMageFire = classSlug === 'mago' && specSlug === 'fuego'
     const isDeathKnight = classSlug === 'caballero-de-la-muerte'
     const isDeathKnightBlood = isDeathKnight && specSlug === 'sangre'
     const isDeathKnightFrost = isDeathKnight && specSlug === 'escarcha'
@@ -3590,7 +3591,9 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
             : isRetribution
               ? retributionPriorityGroups
               : undefined,
-        glyphs: isDeathKnightUnholyPrincipal
+        glyphs: isMageFire
+          ? fireMageGlyphs
+          : isDeathKnightUnholyPrincipal
           ? deathKnightUnholyGlyphs
           : isDeathKnightUnholyDw
             ? deathKnightUnholyDwGlyphs
