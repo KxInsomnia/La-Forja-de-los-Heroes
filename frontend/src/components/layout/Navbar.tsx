@@ -1,4 +1,7 @@
+import { useEffect, useRef } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+
+const honkUrl = `${import.meta.env.BASE_URL}honkhonk.ogg`
 
 function navLinkClass({ isActive }: { isActive: boolean }) {
   return `navbar__link${isActive ? ' navbar__link--active' : ''}`
@@ -38,9 +41,57 @@ function Bunting() {
 }
 
 export function Navbar() {
+  const honkRef = useRef<HTMLAudioElement | null>(null)
+
+  useEffect(() => {
+    const audio = new Audio(honkUrl)
+    audio.preload = 'auto'
+    audio.volume = 0.6
+    audio.load()
+    honkRef.current = audio
+
+    const unlock = () => {
+      audio.muted = false
+      audio.volume = 0.6
+      audio.currentTime = 0
+      const attempt = audio.play()
+      if (attempt) {
+        attempt.catch(() => {})
+      }
+    }
+
+    window.addEventListener('pointerdown', unlock, { once: true })
+
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      audio.pause()
+      honkRef.current = null
+    }
+  }, [])
+
+  const playHonk = () => {
+    const audio = honkRef.current
+    if (!audio) return
+
+    audio.muted = false
+    audio.volume = 0.6
+    audio.currentTime = 0
+
+    const attempt = audio.play()
+    if (attempt) {
+      attempt.catch(() => {})
+    }
+  }
+
   return (
     <header className="navbar">
-      <Link className="navbar__brand" to="/">
+      <Link
+        className="navbar__brand"
+        to="/"
+        onMouseEnter={playHonk}
+        onFocus={playHonk}
+        onClick={playHonk}
+      >
         <img
           className="navbar__brand-icon"
           src={`${import.meta.env.BASE_URL}onlyclowns.webp`}
