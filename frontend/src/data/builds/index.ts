@@ -1106,6 +1106,93 @@ const dpsStats: WowStatRow[] = [
   'Índice de celeridad',
 ].map((label) => ({ label }))
 
+const fireMageStats: WowStatRow[] = [
+  {
+    label: 'Índice de golpe',
+    value: '14% (368 pts)',
+  },
+  {
+    label: 'Índice de golpe crítico',
+    value: '50% (mínimo)',
+    note: '71% crítico real durante un encuentro',
+  },
+]
+
+const fireMageGlyphs: WowGlyphSlot[] = [
+  {
+    type: 'major',
+    name: 'Glifo de Armadura de Arrabio',
+    icon: 'talents/ability-mage-molten-armor',
+  },
+  {
+    type: 'major',
+    name: 'Glifo de Bola de Fuego',
+    icon: 'talents/spell-fire-fire-ball',
+  },
+  {
+    type: 'major',
+    name: 'Glifo de Bomba Viva',
+    icon: 'talents/ability-mage-livingbomb',
+  },
+  {
+    type: 'minor',
+    name: 'Glifo de Caída Lenta',
+    icon: 'talents/spell-magic-featherfall',
+  },
+  {
+    type: 'minor',
+    name: 'Glifo de Luminosidad Arcana',
+    icon: 'talents/spell-arcane-arcane-01',
+  },
+  {
+    type: 'minor',
+    name: 'Glifo menor a elección',
+    icon: 'talents/class-icon-mage',
+  },
+]
+
+const fireMagePriorityGroups: WowStatPriorityGroup[] = [
+  {
+    title: 'General',
+    stats: [
+      'Cap de Golpe',
+      'Golpe Crítico',
+      'Poder con Hechizos',
+      'Celeridad',
+    ],
+  },
+]
+
+const fireMageRotation: WowRotation = {
+  groups: [
+    {
+      title: 'Prioridad',
+      steps: [
+        {
+          label: 'Bola de Fuego',
+          note: 'Spameala.',
+          icons: ['spell-fire-fire-ball'],
+        },
+        {
+          label: 'Piroexplosión',
+          note: 'Cuando tengas proc de Buena Racha.',
+          icons: ['spell-fire-fire-ball-02'],
+        },
+        {
+          label: 'Bomba Viva',
+          note: 'Mantén el debuff en el jefe.',
+          icons: ['ability-mage-livingbomb'],
+        },
+        {
+          label: 'Agostar',
+          note: 'Solo cuando el debuff de Descarga de las Sombras mejorada no esté activo.',
+          icons: ['spell-fire-soulburn'],
+        },
+      ],
+    },
+  ],
+}
+
 const priestDisciplinaStats: WowStatRow[] = [
   { label: 'Celeridad', value: '154', note: 'Cap de celeridad' },
 ]
@@ -3140,13 +3227,16 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
     const isPriestSagrado =
       classSlug === 'sacerdote' && specSlug === 'sagrado'
     const isPriestSombra = classSlug === 'sacerdote' && specSlug === 'sombra'
+    const isMageFire = classSlug === 'mago' && specSlug === 'fuego'
     const isDeathKnight = classSlug === 'caballero-de-la-muerte'
     const isDeathKnightBlood = isDeathKnight && specSlug === 'sangre'
     const isDeathKnightFrost = isDeathKnight && specSlug === 'escarcha'
     const isDeathKnightUnholy = isDeathKnight && specSlug === 'profano'
     const isShamanElemental = classSlug === 'chaman' && specSlug === 'elemental'
     const isShamanEnhancement = classSlug === 'chaman' && specSlug === 'mejora'
-    const stats = isDruidFeralDps
+    const stats = isMageFire
+      ? fireMageStats
+      : isDruidFeralDps
       ? druidferalDpsStats
       : isDruidRestoration
         ? druidRestorationStats
@@ -3208,7 +3298,9 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
                               : isRetribution
                                 ? retributionTips
                                 : undefined
-    const rotation = isPriestSombra
+    const rotation = isMageFire
+      ? fireMageRotation
+      : isPriestSombra
       ? priestSombraRotation
       : isDruidFeralDps
         ? druidferalDpsRotation
@@ -3313,7 +3405,9 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
                                     : isArms || isFury
                                       ? armsPriority
                                       : undefined,
-        priorityGroups: isDeathKnightBlood
+        priorityGroups: isMageFire
+          ? fireMagePriorityGroups
+          : isDeathKnightBlood
           ? deathKnightBloodPriorityGroups
           : isDruidFeralDps
           ? druidferalDpsPriorityGroups
@@ -3328,7 +3422,9 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
             : isRetribution
               ? retributionPriorityGroups
               : undefined,
-        glyphs: isDeathKnightUnholyPrincipal
+        glyphs: isMageFire
+          ? fireMageGlyphs
+          : isDeathKnightUnholyPrincipal
           ? deathKnightUnholyGlyphs
           : isDeathKnightUnholyDw
             ? deathKnightUnholyDwGlyphs

@@ -12,6 +12,11 @@ interface GlyphsSectionProps {
   glyphs: WowGlyphSlot[]
 }
 
+function getGlyphIconSrc(icon: string): string {
+  if (icon.includes('/')) return `${import.meta.env.BASE_URL}${icon}.jpg`
+  return `${import.meta.env.BASE_URL}glyphs/${icon}.jpg`
+}
+
 interface GlyphTooltip {
   glyph: WowGlyphSlot
   x: number
@@ -168,7 +173,7 @@ export function GlyphsSection({ glyphs }: GlyphsSectionProps) {
                       }}
                     >
                       <img
-                        src={`${import.meta.env.BASE_URL}glyphs/${display.icon}.jpg`}
+                        src={getGlyphIconSrc(display.icon)}
                         alt=""
                         width={48}
                         height={48}
@@ -210,7 +215,7 @@ export function GlyphsSection({ glyphs }: GlyphsSectionProps) {
                                 }}
                               >
                                 <img
-                                  src={`${import.meta.env.BASE_URL}glyphs/${option.icon}.jpg`}
+                                  src={getGlyphIconSrc(option.icon)}
                                   alt=""
                                 />
                                 <span className="glyph-slot__option-copy">
