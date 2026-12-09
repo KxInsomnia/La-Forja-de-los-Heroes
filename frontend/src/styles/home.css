@@ -2,6 +2,112 @@
   display: grid;
   width: 100%;
   max-width: 76rem;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.home__hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(255, 207, 92, 0.24);
+  border-radius: 1.6rem;
+  background:
+    radial-gradient(
+      120% 140% at 50% -25%,
+      rgba(255, 207, 92, 0.22),
+      transparent 55%
+    ),
+    radial-gradient(
+      80% 130% at 6% 0%,
+      rgba(255, 61, 110, 0.22),
+      transparent 62%
+    ),
+    radial-gradient(
+      80% 130% at 94% 0%,
+      rgba(168, 85, 247, 0.26),
+      transparent 62%
+    ),
+    linear-gradient(180deg, rgba(32, 13, 54, 0.92), rgba(10, 6, 20, 0.97));
+  box-shadow:
+    0 2.5rem 6rem -3rem rgba(168, 85, 247, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.home__hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--clown-red) 0 32px,
+    var(--clown-gold) 32px 64px,
+    var(--clown-teal) 64px 96px,
+    var(--clown-violet) 96px 128px
+  );
+  opacity: 0.9;
+}
+
+.home__hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 207, 92, 0.55) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgba(255, 61, 110, 0.5) 0 1.5px, transparent 2.5px);
+  background-size:
+    120px 120px,
+    170px 170px;
+  background-position:
+    15px 25px,
+    90px 70px;
+  opacity: 0.35;
+}
+
+.home__eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--clown-gold);
+  text-shadow: 0 0 18px rgba(255, 207, 92, 0.4);
+}
+
+.home__title {
+  position: relative;
+  z-index: 1;
+  margin: 0.6rem 0 0;
+  font-size: clamp(2.9rem, 10vw, 6rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  background: linear-gradient(
+    100deg,
+    var(--clown-red) 0%,
+    var(--clown-gold) 46%,
+    var(--clown-cream) 66%,
+    var(--clown-violet) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.5rem 1.5rem rgba(255, 61, 110, 0.28));
+}
+
+.home__tagline {
+  position: relative;
+  z-index: 1;
+  max-width: 40rem;
+  margin: 1.1rem auto 0;
+  color: #d9c8ee;
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  line-height: 1.65;
 }
 
 .home__grid {

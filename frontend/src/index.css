@@ -5,6 +5,13 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --clown-red: #ff3d6e;
+  --clown-deep-red: #b3123f;
+  --clown-gold: #ffcf5c;
+  --clown-teal: #35e0c8;
+  --clown-violet: #a855f7;
+  --clown-cream: #f8f1ff;
+  --clown-ink: #080412;
 }
 
 * {
@@ -30,44 +37,106 @@ html {
 body {
   margin: 0;
   min-height: 100svh;
-  color: #e5e5e5;
-  background-color: #05080f;
+  color: #ece4f6;
+  background-color: var(--clown-ink);
 }
 
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background-image:
     radial-gradient(
-      ellipse 90% 70% at 50% 50%,
-      transparent 45%,
-      rgba(0, 0, 0, 0.55) 100%
+      ellipse 90% 70% at 50% 45%,
+      transparent 42%,
+      rgba(0, 0, 0, 0.6) 100%
     ),
     radial-gradient(
-      ellipse 70% 55% at 12% -10%,
-      rgba(74, 168, 232, 0.28),
-      transparent 65%
+      circle at 50% -12%,
+      rgba(255, 207, 92, 0.18),
+      transparent 46%
     ),
     radial-gradient(
-      ellipse 55% 45% at 100% 0%,
-      rgba(124, 196, 250, 0.16),
-      transparent 60%
+      ellipse 65% 55% at 4% 12%,
+      rgba(255, 61, 110, 0.22),
+      transparent 64%
     ),
     radial-gradient(
-      ellipse 70% 50% at 50% 110%,
-      rgba(184, 146, 76, 0.14),
-      transparent 60%
+      ellipse 65% 55% at 98% 8%,
+      rgba(168, 85, 247, 0.24),
+      transparent 64%
     ),
-    linear-gradient(180deg, #0a1424 0%, #08111e 40%, #05080f 100%);
+    radial-gradient(
+      ellipse 75% 55% at 50% 112%,
+      rgba(53, 224, 200, 0.13),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #170b28 0%, #0f0820 45%, #080412 100%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 61, 110, 0.65) 0 1.5px, transparent 2.4px),
+    radial-gradient(circle, rgba(255, 207, 92, 0.65) 0 1.5px, transparent 2.4px),
+    radial-gradient(circle, rgba(53, 224, 200, 0.6) 0 1.5px, transparent 2.4px),
+    radial-gradient(circle, rgba(168, 85, 247, 0.6) 0 1.5px, transparent 2.4px);
+  background-size:
+    210px 210px,
+    257px 257px,
+    301px 301px,
+    347px 347px;
+  background-position:
+    0 0,
+    55px 95px,
+    140px 35px,
+    80px 170px;
+  opacity: 0.32;
+  animation: clown-confetti-twinkle 9s ease-in-out infinite;
+}
+
+@keyframes clown-confetti-twinkle {
+  50% {
+    opacity: 0.18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
 }
 
 .app {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 30;
+  height: 5px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--clown-red) 0 40px,
+    var(--clown-gold) 40px 80px,
+    var(--clown-teal) 80px 120px,
+    var(--clown-violet) 120px 160px
+  );
+  box-shadow: 0 0 18px rgba(255, 207, 92, 0.28);
 }
 
 .navbar {
@@ -80,32 +149,58 @@ body::before {
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  background: #060a12;
-  border-bottom: 1px solid rgba(124, 196, 250, 0.12);
+  overflow: visible;
+  background:
+    radial-gradient(120% 160% at 50% -40%, rgba(255, 207, 92, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(23, 11, 40, 0.98), rgba(9, 5, 18, 0.98));
+  border-bottom: 1px solid rgba(255, 207, 92, 0.22);
+  box-shadow: 0 0.75rem 2rem -1.25rem rgba(168, 85, 247, 0.55);
 }
 
 .navbar__brand {
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   text-decoration: none;
+}
+
+.navbar__brand-icon {
+  display: block;
+  width: 2.125rem;
+  height: 2.125rem;
+  flex: none;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  filter: drop-shadow(0 0 10px rgba(255, 61, 110, 0.35));
+  transition: transform 220ms ease;
+}
+
+.navbar__brand:hover .navbar__brand-icon,
+.navbar__brand:focus-visible .navbar__brand-icon {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.navbar__brand-text {
   background: linear-gradient(
-    90deg,
-    #f4faff 0%,
-    #d6ecff 30%,
-    #a8d8ff 60%,
-    #6fb4e8 100%
+    92deg,
+    var(--clown-red) 0%,
+    var(--clown-gold) 42%,
+    var(--clown-cream) 70%,
+    var(--clown-violet) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 14px rgba(124, 196, 250, 0.22));
+  filter: drop-shadow(0 0 14px rgba(255, 207, 92, 0.28));
 }
 
 .navbar__brand:focus-visible {
-  outline: 2px solid #a8d8ff;
+  outline: 2px solid var(--clown-gold);
   outline-offset: 4px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .navbar__nav {
@@ -118,26 +213,26 @@ body::before {
 .navbar__link {
   position: relative;
   padding: 0.25rem 0;
-  color: #9fb0c7;
+  color: #b9a9cf;
   font-size: 0.8rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-decoration: none;
   transition: color 150ms ease;
 }
 
 .navbar__link:hover,
 .navbar__link:focus-visible {
-  color: #eaf4ff;
+  color: var(--clown-cream);
 }
 
 .navbar__link:focus-visible {
-  outline: 2px solid #a8d8ff;
+  outline: 2px solid var(--clown-teal);
   outline-offset: 4px;
   border-radius: 4px;
 }
 
 .navbar__link--active {
-  color: #d6ecff;
+  color: var(--clown-gold);
 }
 
 .navbar__link--active::after {
@@ -146,8 +241,26 @@ body::before {
   right: 0;
   bottom: -0.2rem;
   left: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #8cc8ff, transparent);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--clown-red),
+    var(--clown-gold),
+    transparent
+  );
+}
+
+.navbar__bunting {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  pointer-events: none;
+  filter: drop-shadow(0 0.35rem 0.5rem rgba(0, 0, 0, 0.35));
 }
 
 @media (max-width: 560px) {

@@ -4,12 +4,12 @@ export function NotFoundPage() {
   return (
     <div className="not-found">
       <p className="not-found__code">404</p>
-      <h1 className="not-found__title">Página no encontrada</h1>
+      <h1 className="not-found__title">Este acto no existe</h1>
       <p className="not-found__desc">
-        La ruta que buscas no existe o fue movida.
+        El número que buscas se salió del circo o nunca estuvo en el cartel.
       </p>
       <Link className="not-found__link" to="/">
-        Volver al inicio
+        Volver a la pista
       </Link>
     </div>
   )
