@@ -14,7 +14,7 @@ export const mage: WowClass = {
       name: 'Arcano',
       role: 'DPS',
       badges: [{ label: 'No recomendado pero viable', tone: 'situational' }],
-      buildCount: 3,
+      buildCount: 1,
     },
     {
       slug: 'fuego',

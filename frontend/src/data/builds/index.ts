@@ -47,7 +47,7 @@ const armsGlyphs: WowGlyphSlot[] = [
   },
   {
     type: 'major',
-    name: 'Glifo de Golpe Mortal',
+    name: 'Glifo de Golpe mortal',
     icon: 'ability-warrior-savage-blow',
     description: 'Aumenta un 10% el daño de tu Golpe mortal.',
   },
@@ -787,7 +787,7 @@ const druidRestorationGlyphs: WowGlyphSlot[] = [
         name: 'Glifo de Estimular',
         icon: 'spell-nature-lightning',
         description:
-          'Estimular ahora otorga al taumaturgo un 45% de su reserva de maná de base durante 10 sec además de los efectos normales de Estimular.',
+          'Estimular ahora otorga al taumaturgo un 45% de su reserva de maná de base durante 10 s además de los efectos normales de Estimular.',
       },
       {
         name: 'Glifo de Rejuvenecimiento',
@@ -885,7 +885,7 @@ const druidRestorationTips: WowBuildTip[] = [
     icons: ['ability-druid-flourish'],
   },
   {
-    text: 'Usa tu Flor de Vida en conjunto de procs de Lanzamiento Libre para regenerar mana.',
+    text: 'Usa tu Flor de Vida en conjunto de procs de Lanzamiento Libre para regenerar maná.',
     icons: ['inv-misc-herb-felblossom'],
   },
   {
@@ -913,7 +913,7 @@ const druidferalDpsGlyphs: WowGlyphSlot[] = [
     name: 'Glifo de Rugido Salvaje',
     icon: 'ability_druid_skinteeth',
     description:
-      'Tu facultad Rugido salvaje otorga una bonificación adicional del 3% al daño infligido. ',
+      'Tu facultad Rugido salvaje otorga una bonificación adicional del 3% al daño infligido.',
   },
   {
     type: 'minor',
@@ -1105,6 +1105,51 @@ const dpsStats: WowStatRow[] = [
   'Índice de golpe crítico',
   'Índice de celeridad',
 ].map((label) => ({ label }))
+
+const mageArcaneStats: WowStatRow[] = [
+  { label: 'Índice de golpe', value: '8%' },
+  { label: 'Celeridad', value: '1269' },
+]
+
+const mageArcanePriority = [
+  'Cap Golpe',
+  'Poder con Hechizos (SP)',
+  'Celeridad',
+  'Crítico',
+  'Espíritu',
+  'Intelecto',
+]
+
+const mageArcaneRotation: WowRotation = {
+  groups: [
+    {
+      title: 'Unitarget',
+      steps: [
+        {
+          label: 'Explosión Arcana',
+          note: 'x4',
+          icons: ['spell-nature-wispsplode'],
+        },
+        {
+          label: 'Misiles Arcanos',
+          note: 'Con el buff de Tromba de misiles',
+          icons: ['spell-nature-starfall'],
+        },
+        {
+          label: 'Tromba Arcana',
+          note: 'Solo si necesitas moverte mucho',
+          icons: ['ability-mage-arcanebar-rage'],
+        },
+      ],
+    },
+  ],
+}
+
+const mageArcaneTips: WowBuildTip[] = [
+  {
+    text: 'Con ropa de TOC y/o Tier 9 el Mago Fuego ya comienza a superarlo por mucho al arcano, sin embargo tiene utilidad en bosses como Lady o Sindra donde puede aprovechar absorción de encantador para pegar mucho mas que el fuego.',
+  },
+]
 
 const priestDisciplinaStats: WowStatRow[] = [
   { label: 'Celeridad', value: '154', note: 'Cap de celeridad' },
@@ -1928,7 +1973,7 @@ const hunterBestiasGlyphs: WowGlyphSlot[] = [
     name: 'Glifo de Disparo firme',
     icon: 'ability-hunter-steady-shot',
     description:
-      'Aumenta un 10% el daño de tu Disparo firme si tienes una picadura sobre el objetivo.',
+      'Aumenta un 10% el daño de tu Disparo firme si el objetivo está afectado por tu Picadura de serpiente.',
   },
   {
     type: 'minor',
@@ -2191,7 +2236,7 @@ const hunterSupervivenciaGlyphs: WowGlyphSlot[] = [
   },
   {
     type: 'major',
-    name: 'Glifo de Disparo Mortal',
+    name: 'Glifo de Disparo mortal',
     icon: 'ability-hunter-assassinate-2',
     description: 'Reduce 6 s el tiempo de reutilización de tu Disparo mortal.',
   },
@@ -2848,7 +2893,7 @@ const shamanEnhancementMinorGlyphs: WowGlyphSlot[] = [
     type: 'minor',
     name: 'Glifo de Caminar sobre el agua',
     icon: 'spell-frost-windwalkon',
-    description: 'Reduce el coste de maná de Caminar sobre el agua.',
+    description: 'Tu hechizo Caminar sobre el agua ya no requiere un componente.',
   },
   {
     type: 'minor',
@@ -2948,31 +2993,39 @@ const shamanEnhancementPriority = [
 const shamanEnhancementNotice =
   'Si estás jugando Spellhance, Poder con hechizos tiene mayor importancia que Agilidad.'
 
+const shamanEnhancementTips: WowBuildTip[] = [
+  {
+    text: 'Spellhance es una build híbrida que se caracteriza por llevar partes de caster incluido abalorio y armas y partes de poder de ataque y es la build que más pega sin embargo complicado de conseguir los items por lo que se recomienda ir Enhancement y poco a poco armar la build de Spellhance',
+  },
+]
+
 const shamanEnhancementGlyphs: WowGlyphSlot[] = [
   {
     type: 'major',
     name: 'Glifo de Espíritu feral',
     icon: 'spell-shaman-feral-spirit',
-    description: 'Tus lobos Ferales duran 15 s más.',
+    description: 'Tus espíritus de lobo ganan un 30% extra de tu poder de ataque.',
   },
   {
     type: 'major',
     name: 'Glifo de Nova de Fuego',
     icon: 'spell-fire-sealof-fire',
-    description: 'Reduce el tiempo de reutilización de Nova de Fuego 2 s.',
+    description: 'Reduce el tiempo de reutilización de Nova de Fuego 3 s.',
   },
   {
     type: 'major',
     name: 'Glifo de Golpe de Tormenta',
     icon: 'ability-shaman-storm-strike',
-    description: 'Aumenta un 20% el daño de Golpe de Tormenta.',
+    description:
+      'Aumenta el bonus de daño de Naturaleza de tu facultad Golpe de tormenta un 8% extra.',
     badge: '2 opciones',
     featured: true,
     options: [
       {
         name: 'Glifo de Golpe de Tormenta',
         icon: 'ability-shaman-storm-strike',
-        description: 'Aumenta un 20% el daño de Golpe de Tormenta.',
+        description:
+          'Aumenta el bonus de daño de Naturaleza de tu facultad Golpe de tormenta un 8% extra.',
         reason: 'Enhancement',
       },
       {
@@ -3050,6 +3103,99 @@ const shamanEnhancementRotation: WowRotation = {
   ],
 }
 
+const shamanRestorationStats: WowStatRow[] = []
+
+const shamanRestorationPriority = [
+  'Celeridad',
+  'Poder con Hechizos (SP)',
+  'MP5 = Crítico',
+  'Intelecto',
+]
+
+const shamanRestorationTips: WowBuildTip[] = [
+  {
+    text: 'No es necesario usar sanacion en cadena en alguien con el buff de mareas vivas con la intecion de aumentar la curación de la cadena.',
+  },
+]
+
+const shamanRestorationGlyphs: WowGlyphSlot[] = [
+  {
+    type: 'major',
+    name: 'Glifo de Escudo de tierra',
+    icon: 'spell-nature-skin-of-earth',
+    description: 'Aumenta un 20% la cantidad curada por tu Escudo de tierra.',
+  },
+  {
+    type: 'major',
+    name: 'Glifo de Sanación en cadena',
+    icon: 'spell-nature-healingwavegreater',
+    description: 'Tu Sanación en cadena cura 1 objetivo adicional.',
+  },
+  {
+    type: 'major',
+    name: 'Glifo de Arma de vida terrestre',
+    icon: 'spell-shaman-earthlivingweapon',
+    description:
+      'Aumenta un 5% la probabilidad de activación de tu Arma de vida terrestre.',
+    badge: '2 opciones',
+    featured: true,
+    options: [
+      {
+        name: 'Glifo de Arma de vida terrestre',
+        icon: 'spell-shaman-earthlivingweapon',
+        description:
+          'Aumenta un 5% la probabilidad de activación de tu Arma de vida terrestre.',
+      },
+      {
+        name: 'Glifo de Ola de sanación inferior',
+        icon: 'spell-nature-healingwavelesser',
+        description:
+          'Tu Ola de sanación inferior cura un 20% más si el objetivo también está afectado por tu Escudo de tierra.',
+      },
+    ],
+  },
+  ...shamanEnhancementMinorGlyphs,
+]
+
+const shamanRestorationRotation: WowRotation = {
+  groups: [
+    {
+      title: 'Unitarget',
+      steps: [
+        {
+          label: 'Escudo de tierra',
+          note: 'en el tank',
+          icons: ['spell-nature-skin-of-earth'],
+        },
+        {
+          label: 'Mareas Vivas',
+          note: 'Mantener en tanks',
+          icons: ['spell-shaman-tidalwaves'],
+        },
+        {
+          label: 'Ola de sanación',
+          note: 'Para Levantar mucho daño',
+          icons: ['spell-nature-magicimmunity'],
+        },
+        {
+          label: 'Ola de sanacion inferior',
+          note: 'Para levantar poco daño o mantener vida de tanks',
+          icons: ['spell-nature-healingwavelesser'],
+        },
+      ],
+    },
+    {
+      title: 'Multitarget',
+      steps: [
+        {
+          label: 'Sanacion en cadena',
+          icons: ['spell-nature-healingwavegreater'],
+        },
+      ],
+    },
+  ],
+}
+
 function createPlaceholderGlyphs(): WowGlyphSlot[] {
   const glyph = (type: WowGlyphSlot['type'], icon: string): WowGlyphSlot => ({
     type,
@@ -3065,6 +3211,97 @@ function createPlaceholderGlyphs(): WowGlyphSlot[] {
     glyph('minor', 'inv-glyph-minor-warrior'),
   ]
 }
+
+const mageMoltenArmorGlyph: WowGlyphSlot = {
+  type: 'major',
+  name: 'Glifo de Armadura de arrabio',
+  icon: 'ability-mage-molten-armor',
+  description:
+    'Tu Armadura de arrabio otorga un 20% adicional de índice de golpe crítico de tu espíritu.',
+}
+
+const mageGlyphs: WowGlyphSlot[] = [
+  mageMoltenArmorGlyph,
+  ...createPlaceholderGlyphs().slice(1),
+]
+
+const mageArcaneGlyphs: WowGlyphSlot[] = [
+  mageMoltenArmorGlyph,
+  {
+    type: 'major',
+    name: 'Glifo de Explosión Arcana',
+    icon: 'mage-arcane',
+    description:
+      'Aumenta el daño infligido por tu beneficio de Explosión Arcana un 3%.',
+  },
+  {
+    type: 'major',
+    name: 'Glifo de Misiles Arcanos',
+    icon: 'spell-nature-starfall',
+    description:
+      'Aumenta el bonus de daño de golpe crítico de tus Misiles Arcanos un 25%.',
+  },
+  {
+    type: 'minor',
+    name: 'Glifo de Caída lenta',
+    icon: 'spell-magic-featherfall',
+    description: 'Tu hechizo Caída lenta ya no requiere un componente.',
+  },
+  {
+    type: 'minor',
+    name: 'Glifo de Resguardo contra la Escarcha',
+    icon: 'spell-frost-frost-ward',
+    description:
+      'Tienes un 5% adicional de probabilidad de reflejar hechizos de Escarcha mientras Resguardo contra la Escarcha está activo.',
+  },
+  {
+    type: 'minor',
+    name: 'Glifo de Intelecto arcano',
+    icon: 'spell-holy-magicalsentry',
+    description:
+      'Reduce el coste de maná de tus hechizos Intelecto arcano y Esplendor arcano un 50%.',
+  },
+]
+
+const mageFireGlyphs: WowGlyphSlot[] = [
+  mageMoltenArmorGlyph,
+  {
+    type: 'major',
+    name: 'Glifo de Bomba viva',
+    icon: 'ability-mage-livingbomb',
+    description: 'El daño periódico de tu Bomba viva puede ser golpe crítico.',
+  },
+  {
+    type: 'major',
+    name: 'Glifo de Bola de Fuego',
+    icon: 'spell-fire-flame-bolt',
+    description: 'Aumenta un 5% la probabilidad de golpe crítico de tu Bola de Fuego.',
+    badge: '3 opciones',
+    featured: true,
+    options: [
+      {
+        name: 'Glifo de Bola de Fuego',
+        icon: 'spell-fire-flame-bolt',
+        description: 'Aumenta un 5% la probabilidad de golpe crítico de tu Bola de Fuego.',
+        reason: 'Para la build principal',
+      },
+      {
+        name: 'Glifo de Descarga de pirofrío',
+        icon: 'ability-mage-frost-fire-bolt',
+        description:
+          'Aumenta un 2% el daño inicial de tu Descarga de pirofrío y un 2% su probabilidad de golpe crítico.',
+        reason: 'Para la build de FrostFire',
+      },
+      {
+        name: 'Glifo de Agostar',
+        icon: 'spell-fire-soulburn',
+        description: 'Aumenta un 20% el daño de tu Agostar.',
+        reason: 'Para la build de Scorch',
+      },
+    ],
+  },
+  ...createPlaceholderGlyphs().slice(3),
+]
 
 function createBuild(
   label: string,
@@ -3146,68 +3383,83 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
     const isDeathKnightUnholy = isDeathKnight && specSlug === 'profano'
     const isShamanElemental = classSlug === 'chaman' && specSlug === 'elemental'
     const isShamanEnhancement = classSlug === 'chaman' && specSlug === 'mejora'
+    const isShamanRestoration =
+      classSlug === 'chaman' && specSlug === 'restauracion'
+    const isMage = classSlug === 'mago'
+    const isMageArcane = isMage && specSlug === 'arcano'
+    const isMageFire = isMage && specSlug === 'fuego'
     const stats = isDruidFeralDps
       ? druidferalDpsStats
       : isDruidRestoration
         ? druidRestorationStats
         : isShamanElemental
           ? shamanElementalStats
-          : isHoly
-            ? []
-            : isHunterBestias
-              ? hunterBestiasStats
-              : isHunterPunteria
-                ? hunterPunteriaStats
-                : isHunterSupervivencia
-                  ? hunterSupervivenciaStats
-                  : isRogueAsesinato
-                    ? rogueAsesinatoStats
-                    : isRogueCombate
-                      ? rogueCombatStats
-                      : isRogueSutileza
-                        ? rogueSutilezaStats
-                        : isPriestDisciplina
-                          ? priestDisciplinaStats
-                          : isPriestSagrado
-                            ? priestSagradoStats
-                            : isRetribution
-                              ? retributionStats
-                              : isArms
-                                ? armsStats
-                                : isFury
-                                  ? furyStats
-                                  : tankSpecs.has(specSlug)
-                                    ? tankStats
-                                    : dpsStats
+          : isShamanRestoration
+            ? shamanRestorationStats
+            : isHoly
+              ? []
+              : isHunterBestias
+                ? hunterBestiasStats
+                : isHunterPunteria
+                  ? hunterPunteriaStats
+                  : isHunterSupervivencia
+                    ? hunterSupervivenciaStats
+                    : isRogueAsesinato
+                      ? rogueAsesinatoStats
+                      : isRogueCombate
+                        ? rogueCombatStats
+                        : isRogueSutileza
+                          ? rogueSutilezaStats
+                          : isPriestDisciplina
+                            ? priestDisciplinaStats
+                            : isPriestSagrado
+                              ? priestSagradoStats
+                              : isRetribution
+                                ? retributionStats
+                                : isArms
+                                  ? armsStats
+                                  : isFury
+                                    ? furyStats
+                                    : tankSpecs.has(specSlug)
+                                      ? tankStats
+                                      : isMageArcane
+                                        ? mageArcaneStats
+                                        : dpsStats
     const baseTips = isDruidFeralDps
       ? druidferalDpsTips
       : isDruidRestoration
         ? druidRestorationTips
-        : isShamanElemental
-          ? undefined
-          : isHoly
-            ? holyTips
-            : isHunterBestias
-              ? hunterBestiasTips
-              : isHunterPunteria
-                ? hunterPunteriaTips
-                : isHunterSupervivencia
-                  ? hunterSupervivenciaTips
-                  : isRogueAsesinato
-                    ? rogueAsesinatoTips
-                    : isRogueCombate
-                      ? rogueCombatTips
-                      : isPriestDisciplina
-                        ? priestDisciplinaTips
-                        : isArms
-                          ? armsTips
-                          : isFury
-                            ? furyTips
-                            : isProtection
-                              ? protectionTips
-                              : isRetribution
-                                ? retributionTips
-                                : undefined
+        : isShamanEnhancement
+          ? shamanEnhancementTips
+          : isShamanRestoration
+            ? shamanRestorationTips
+            : isShamanElemental
+              ? undefined
+              : isHoly
+                ? holyTips
+                : isHunterBestias
+                  ? hunterBestiasTips
+                  : isHunterPunteria
+                    ? hunterPunteriaTips
+                    : isHunterSupervivencia
+                      ? hunterSupervivenciaTips
+                      : isRogueAsesinato
+                        ? rogueAsesinatoTips
+                        : isRogueCombate
+                          ? rogueCombatTips
+                          : isPriestDisciplina
+                            ? priestDisciplinaTips
+                            : isArms
+                              ? armsTips
+                              : isFury
+                                ? furyTips
+                                : isProtection
+                                  ? protectionTips
+                                  : isRetribution
+                                    ? retributionTips
+                                    : isMageArcane
+                                      ? mageArcaneTips
+                                      : undefined
     const rotation = isPriestSombra
       ? priestSombraRotation
       : isDruidFeralDps
@@ -3244,7 +3496,9 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
                                       ? furyRotation
                                       : isProtection
                                         ? protectionRotation
-                                        : undefined
+                                        : isMageArcane
+                                          ? mageArcaneRotation
+                                          : undefined
     builds[classSlug][specSlug] = variants.map((variant) => {
       const buildLabel = displayBuildLabel(variant.label)
       const isDeathKnightUnholyPrincipal =
@@ -3259,26 +3513,30 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
           ? deathKnightUnholyDwStats
           : isShamanEnhancement
             ? shamanEnhancementStats
-            : isDeathKnightFrost
-              ? deathKnightFrostStats
-              : isPriestSombra
-                ? priestSombraStats
-                : stats
+            : isShamanRestoration
+              ? shamanRestorationStats
+              : isDeathKnightFrost
+                ? deathKnightFrostStats
+                : isPriestSombra
+                  ? priestSombraStats
+                  : stats
       const buildRotation = isDeathKnightUnholyPrincipal
         ? deathKnightUnholyRotation
         : isDeathKnightUnholyDw
           ? deathKnightUnholyDwRotation
           : isShamanEnhancement
             ? shamanEnhancementRotation
-            : isDeathKnightBlood
-              ? deathKnightBloodRotation
-              : isDeathKnightFrost
-                ? deathKnightFrostRotation
-                : isPriestSombraMindFlay
-                  ? priestSombraMindFlayRotation
-                  : isHunterPunteria && buildLabel === 'Trap weaving'
-                    ? hunterPunteriaTrapRotation
-                    : rotation
+            : isShamanRestoration
+              ? shamanRestorationRotation
+              : isDeathKnightBlood
+                ? deathKnightBloodRotation
+                : isDeathKnightFrost
+                  ? deathKnightFrostRotation
+                  : isPriestSombraMindFlay
+                    ? priestSombraMindFlayRotation
+                    : isHunterPunteria && buildLabel === 'Trap weaving'
+                      ? hunterPunteriaTrapRotation
+                      : rotation
 
       return createBuild(buildLabel, buildStats, {
         allocations: variant.trees,
@@ -3290,29 +3548,33 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
               ? shamanElementalPriority
               : isShamanEnhancement
                 ? shamanEnhancementPriority
-                : isDeathKnightFrost
-                  ? deathKnightFrostPriority
-                  : isPriestSombra
-                    ? priestSombraPriority
-                    : isHoly
-                      ? holyPriority
-                      : isHunterPunteria
-                        ? hunterPunteriaPriority
-                        : isHunterSupervivencia
-                          ? hunterSupervivenciaPriority
-                          : isRogueAsesinato
-                            ? rogueAsesinatoPriority
-                            : isRogueCombate
-                              ? rogueCombatPriority
-                              : isRogueSutileza
-                                ? rogueSutilezaPriority
-                                : isPriestDisciplina
-                                  ? priestDisciplinaPriority
-                                  : isPriestSagrado
-                                    ? priestSagradoPriority
-                                    : isArms || isFury
-                                      ? armsPriority
-                                      : undefined,
+                : isShamanRestoration
+                  ? shamanRestorationPriority
+                  : isDeathKnightFrost
+                    ? deathKnightFrostPriority
+                    : isPriestSombra
+                      ? priestSombraPriority
+                      : isHoly
+                        ? holyPriority
+                        : isHunterPunteria
+                          ? hunterPunteriaPriority
+                          : isHunterSupervivencia
+                            ? hunterSupervivenciaPriority
+                            : isRogueAsesinato
+                              ? rogueAsesinatoPriority
+                              : isRogueCombate
+                                ? rogueCombatPriority
+                                : isRogueSutileza
+                                  ? rogueSutilezaPriority
+                                  : isPriestDisciplina
+                                    ? priestDisciplinaPriority
+                                    : isPriestSagrado
+                                      ? priestSagradoPriority
+                                      : isArms || isFury
+                                        ? armsPriority
+                                        : isMageArcane
+                                          ? mageArcanePriority
+                                          : undefined,
         priorityGroups: isDeathKnightBlood
           ? deathKnightBloodPriorityGroups
           : isDruidFeralDps
@@ -3334,49 +3596,57 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
             ? deathKnightUnholyDwGlyphs
             : isShamanElemental
               ? shamanElementalGlyphs
-              : isDeathKnightBlood
-                ? deathKnightBloodGlyphs
-                : isDeathKnightFrost
-                  ? deathKnightFrostGlyphs
-                  : isDeathKnight
-                    ? deathKnightMinorGlyphs
-                    : isPriestSombra
-                      ? priestSombraGlyphs
-                      : isDruidFeralDps
-                        ? druidferalDpsGlyphs
-                        : isDruidRestoration
-                          ? druidRestorationGlyphs
-                          : isHoly
-                            ? holyGlyphs
-                            : isHunterBestias
-                              ? hunterBestiasGlyphs
-                              : isHunterPunteria
-                                ? hunterPunteriaGlyphs
-                                : isHunterSupervivencia
-                                  ? hunterSupervivenciaGlyphs
-                                  : isRogueAsesinato
-                                    ? rogueAsesinatoGlyphs
-                                    : isRogueCombate
-                                      ? rogueCombatGlyphs
-                                      : isRogueSutileza
-                                        ? rogueSutilezaGlyphs
-                                        : isPriestDisciplina
-                                          ? priestDisciplinaGlyphs
-                                          : isPriestSagrado
-                                            ? priestSagradoGlyphs
-                                            : isPaladinProtection
-                                              ? paladinProtectionGlyphs
-                                              : isRetribution
-                                                ? retributionGlyphs
-                                                : isArms
-                                                  ? armsGlyphs
-                                                  : isFury
-                                                    ? furyGlyphs
-                                                    : isProtection
-                                                      ? protectionGlyphs
-                                                      : isShamanEnhancement
-                                                        ? shamanEnhancementGlyphs
-                                                        : undefined,
+              : isShamanRestoration
+                ? shamanRestorationGlyphs
+                : isDeathKnightBlood
+                  ? deathKnightBloodGlyphs
+                  : isDeathKnightFrost
+                    ? deathKnightFrostGlyphs
+                    : isDeathKnight
+                      ? deathKnightMinorGlyphs
+                      : isPriestSombra
+                        ? priestSombraGlyphs
+                        : isDruidFeralDps
+                          ? druidferalDpsGlyphs
+                          : isDruidRestoration
+                            ? druidRestorationGlyphs
+                            : isHoly
+                              ? holyGlyphs
+                              : isHunterBestias
+                                ? hunterBestiasGlyphs
+                                : isHunterPunteria
+                                  ? hunterPunteriaGlyphs
+                                  : isHunterSupervivencia
+                                    ? hunterSupervivenciaGlyphs
+                                    : isRogueAsesinato
+                                      ? rogueAsesinatoGlyphs
+                                      : isRogueCombate
+                                        ? rogueCombatGlyphs
+                                        : isRogueSutileza
+                                          ? rogueSutilezaGlyphs
+                                          : isPriestDisciplina
+                                            ? priestDisciplinaGlyphs
+                                            : isPriestSagrado
+                                              ? priestSagradoGlyphs
+                                              : isPaladinProtection
+                                                ? paladinProtectionGlyphs
+                                                : isRetribution
+                                                  ? retributionGlyphs
+                                                  : isArms
+                                                    ? armsGlyphs
+                                                    : isFury
+                                                      ? furyGlyphs
+                                                      : isProtection
+                                                        ? protectionGlyphs
+                                                        : isShamanEnhancement
+                                                          ? shamanEnhancementGlyphs
+                                                          : isMageArcane
+                                                            ? mageArcaneGlyphs
+                                                            : isMageFire
+                                                              ? mageFireGlyphs
+                                                              : isMage
+                                                              ? mageGlyphs
+                                                              : undefined,
         notice: isDeathKnightUnholyDw
           ? deathKnightUnholyDwNotice
           : isPriestSombraMindFlay
@@ -3426,7 +3696,8 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
           isPriestSagrado ||
           isPriestSombraMindFlay ||
           isDeathKnightBlood ||
-          isDeathKnightFrost
+          isDeathKnightFrost ||
+          isMageArcane
             ? undefined
             : buildRotation
             ? isFury && variant.label.includes('Overpower')
