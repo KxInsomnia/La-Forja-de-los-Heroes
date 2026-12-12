@@ -7,6 +7,11 @@ interface RotationSectionProps {
   rotationNotice?: string | WowRotationNotice
 }
 
+function getRotationIconSrc(icon: string): string {
+  if (icon.includes('/')) return `${import.meta.env.BASE_URL}${icon}.jpg`
+  return `${import.meta.env.BASE_URL}talents/${icon}.jpg`
+}
+
 function RotationNotice({
   notice,
 }: {
@@ -35,7 +40,7 @@ function RotationNotice({
                   {item.icons.map((icon) => (
                     <img
                       key={icon}
-                      src={`${import.meta.env.BASE_URL}talents/${icon}.jpg`}
+                      src={getRotationIconSrc(icon)}
                       alt=""
                       width={18}
                       height={18}
@@ -90,7 +95,7 @@ export function RotationSection({
                             {step.icons.map((icon) => (
                               <img
                                 key={icon}
-                                src={`${import.meta.env.BASE_URL}talents/${icon}.jpg`}
+                              src={getRotationIconSrc(icon)}
                                 alt=""
                                 width={24}
                                 height={24}

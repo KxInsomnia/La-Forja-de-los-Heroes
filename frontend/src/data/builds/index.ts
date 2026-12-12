@@ -894,6 +894,109 @@ const druidRestorationTips: WowBuildTip[] = [
   },
 ]
 
+const druidBalanceGlyphs: WowGlyphSlot[] = [
+  {
+    type: 'major',
+    name: 'Glifo de Fuego lunar',
+    icon: 'talents/spell-nature-starfall',
+    description:
+      'Aumenta un 75% el daño periódico de tu facultad Fuego lunar, pero reduce un 90% su daño inicial.',
+  },
+  {
+    type: 'major',
+    name: 'Glifo de Fuego estelar',
+    icon: 'talents/spell-arcane-star-fire',
+    description:
+      'Tu facultad Fuego estelar aumenta la duración del efecto Fuego lunar sobre el objetivo 3 s, hasta un máximo de 9 s extra.',
+  },
+  {
+    type: 'major',
+    name: 'Glifo de Lluvia de estrellas',
+    icon: 'talents/ability-druid-starfall',
+    description:
+      'Reduce el tiempo de reutilización de Lluvia de estrellas 30 s.',
+  },
+  {
+    type: 'minor',
+    name: 'Glifo de Renacer desahogado',
+    icon: 'spell-nature-reincarnation',
+    description: 'Tu hechizo Renacer ya no necesita un componente.',
+  },
+  {
+    type: 'minor',
+    name: 'Glifo de lo Salvaje',
+    icon: 'spell-nature-gift-of-the-wild',
+    description:
+      'Coste de maná de tus hechizos Marca de lo Salvaje y Don de lo Salvaje reducido un 50%.',
+  },
+  {
+    type: 'minor',
+    name: 'Glifo de Carrerilla',
+    icon: 'ability-druid-dash',
+    description: 'Reduce un 20% el tiempo de reutilización de tu facultad Carrerilla.',
+  },
+]
+
+const druidBalanceStats: WowStatRow[] = [
+  {
+    label: 'Índice de golpe',
+    value: '10%',
+  },
+  {
+    label: 'Índice de celeridad',
+    value: '401',
+    note: '585 sin tótem de Cólera de aire',
+  },
+]
+
+const druidBalancePriorityGroups: WowStatPriorityGroup[] = [
+  {
+    title: 'Orden de prioridad de estadísticas',
+    stats: [
+      'Índice de golpe',
+      'Poder con Hechizos',
+      'Índice de celeridad',
+      'Crítico',
+    ],
+  },
+]
+
+const druidBalanceRotation: WowRotation = {
+  groups: [
+    {
+      title: 'Prioridad',
+      steps: [
+        {
+          label: 'Lluvia de estrellas',
+          icons: ['ability-druid-starfall'],
+        },
+        {
+          label: 'Fuerza de la naturaleza',
+          icons: ['glyphs/ability_druid_forceofnature'],
+        },
+        {
+          label: 'Cólera',
+          note: 'Durante Eclipse solar.',
+          icons: ['spell-nature-abolishmagic'],
+        },
+        {
+          label: 'Fuego estelar',
+          note: 'Durante Eclipse lunar.',
+          icons: ['spell-arcane-star-fire'],
+        },
+        {
+          label: 'Fuego lunar',
+          icons: ['spell-nature-starfall'],
+        },
+        {
+          label: 'Enjambre de insectos',
+          icons: ['spell-nature-insectswarm'],
+        },
+      ],
+    },
+  ],
+}
+
 const druidferalDpsGlyphs: WowGlyphSlot[] = [
   {
     type: 'major',
@@ -3366,6 +3469,7 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
     const isRogueSutileza = classSlug === 'picaro' && specSlug === 'sutileza'
     const isDruidRestoration =
       classSlug === 'druida' && specSlug === 'restauracion'
+    const isDruidBalance = classSlug === 'druida' && specSlug === 'equilibrio'
     const isDruidFeralDps = classSlug === 'druida' && specSlug === 'feral'
     const isHoly = classSlug === 'paladin' && specSlug === 'sagrado'
     const isPaladinProtection =
@@ -3388,7 +3492,9 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
     const isMage = classSlug === 'mago'
     const isMageArcane = isMage && specSlug === 'arcano'
     const isMageFire = isMage && specSlug === 'fuego'
-    const stats = isDruidFeralDps
+    const stats = isDruidBalance
+      ? druidBalanceStats
+      : isDruidFeralDps
       ? druidferalDpsStats
       : isDruidRestoration
         ? druidRestorationStats
@@ -3460,7 +3566,9 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
                                     : isMageArcane
                                       ? mageArcaneTips
                                       : undefined
-    const rotation = isPriestSombra
+    const rotation = isDruidBalance
+      ? druidBalanceRotation
+      : isPriestSombra
       ? priestSombraRotation
       : isDruidFeralDps
         ? druidferalDpsRotation
@@ -3575,7 +3683,9 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
                                         : isMageArcane
                                           ? mageArcanePriority
                                           : undefined,
-        priorityGroups: isDeathKnightBlood
+        priorityGroups: isDruidBalance
+          ? druidBalancePriorityGroups
+          : isDeathKnightBlood
           ? deathKnightBloodPriorityGroups
           : isDruidFeralDps
           ? druidferalDpsPriorityGroups
@@ -3606,7 +3716,9 @@ for (const [classSlug, specs] of Object.entries(specAllocations)) {
                       ? deathKnightMinorGlyphs
                       : isPriestSombra
                         ? priestSombraGlyphs
-                        : isDruidFeralDps
+                        : isDruidBalance
+                          ? druidBalanceGlyphs
+                          : isDruidFeralDps
                           ? druidferalDpsGlyphs
                           : isDruidRestoration
                             ? druidRestorationGlyphs
